@@ -26,8 +26,16 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        // ❌ Было (падало с "Could not get unknown property 'versionCode' for extension 'flutter'"):
+        //    versionCode = flutter.versionCode
+        //    versionName = flutter.versionName
+        // ✅ Читаем значения из pubspec.yaml (version: 1.0.0+1) напрямую,
+        //    не завися от внутреннего Groovy-расширения плагина Flutter.
+        def pubspec = file("../../pubspec.yaml").readLines()
+            .find { it.trim().startsWith("version:") }
+            .split(":")[1].trim().split("\\+")
+        versionCode = pubspec[1].toInteger()   // build number (после "+")
+        versionName = pubspec[0]               // мажор.минор.патч
     }
 
     buildTypes {
