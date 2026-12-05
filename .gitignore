@@ -18,3 +18,5 @@ Thumbs.db
 .env.*.local
 *.log
 *.tmp
+
+android/local.properties
