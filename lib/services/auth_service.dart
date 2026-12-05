@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/secrets.dart';
+import '../utils/log.dart';
 
 class AuthResult {
   final bool ok;
@@ -52,7 +53,7 @@ class AuthService {
     final sent = await _sendEmailCode(email, code, name.trim());
     if (!sent) {
       // Fallback для отладки без почты: код виден в debug-консоли
-      print('[AuthService] DEMO CODE for $email: $code');
+      logDebug('[AuthService] DEMO CODE for $email: $code');
       return AuthResult(
         true,
         'Почта не настроена. Демо-код для проверки: $code',
@@ -183,7 +184,7 @@ class AuthService {
           .timeout(const Duration(seconds: 15));
       return res.statusCode == 200;
     } catch (e) {
-      print('[AuthService] mail send error: $e');
+      logDebug('[AuthService] mail send error: $e');
       return false;
     }
   }

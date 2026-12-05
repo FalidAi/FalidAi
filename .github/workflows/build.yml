@@ -9,9 +9,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # v5 — не использует устаревший Node.js 20 (см.
+      # https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/)
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      # setup-java@v4 устарел и больше не получает обновлений — мигрируем на v5
+      - uses: actions/setup-java@v5
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -28,7 +31,9 @@ jobs:
           fi
 
       - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
+      # Сборка падает только при РЕАЛЬНЫХ ошибках анализа;
+      # info/warning не блокируют сборку APK.
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       # Ключи НЕ зашиваются в исходники и не лежат в репозитории.
       # GitHub Actions передаёт их через --dart-define из Settings -> Secrets.
