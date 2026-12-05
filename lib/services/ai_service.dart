@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../config/secrets.dart';
+import '../utils/log.dart';
 
 /// ИИ-мозг приложения.
 /// Ключи НЕ хранятся в этом файле — они приходят из [Secrets]
@@ -12,7 +13,7 @@ class AiService {
       "Отвечай четко, структурировано и на языке пользователя.";
 
   /// Провайдеры в порядке приоритета. Первый упавший — переход ко второму.
-  static final List<_Provider> _providers = [
+  static const List<_Provider> _providers = [
     _Provider(
       name: 'OpenRouter (Qwen 2.5 72B)',
       url: 'https://openrouter.ai/api/v1/chat/completions',
@@ -58,10 +59,10 @@ class AiService {
             return content.trim();
           }
         } else {
-          print('[AiService] ${p.name} HTTP ${res.statusCode}: ${res.body}');
+          logDebug('[AiService] ${p.name} HTTP ${res.statusCode}: ${res.body}');
         }
       } catch (e) {
-        print('[AiService] ${p.name} error: $e');
+        logDebug('[AiService] ${p.name} error: $e');
       }
     }
 
