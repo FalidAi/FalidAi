@@ -1,11 +1,10 @@
-.flutter-plugins
+.dart_tool/
 .flutter-plugins-dependencies
 build/
 ios/Pods/
-android/.gradle/
-android/app/build/
-android/build/
-web/build/
+macos/Pods/
+linux/flutter/ephemeral/
+windows/flutter/ephemeral/
 .idea/
 .vscode/
 *.iml
@@ -16,5 +15,3 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
-*.log
-*.tmp

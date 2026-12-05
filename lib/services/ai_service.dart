@@ -13,6 +13,8 @@ class AiService {
       "Отвечай четко, структурировано и на языке пользователя.";
 
   /// Провайдеры в порядке приоритета. Первый упавший — переход ко второму.
+  /// Каждый ключ продублирован (_2) — если основной лимит исчерпан,
+  /// автоматически берётся запасной.
   static const List<_Provider> _providers = [
     _Provider(
       name: 'OpenRouter (Qwen 2.5 72B)',
@@ -21,10 +23,22 @@ class AiService {
       key: Secrets.openRouterKey,
     ),
     _Provider(
+      name: 'OpenRouter #2 (Qwen 2.5 72B)',
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      model: 'qwen/qwen-2.5-72b-instruct:free',
+      key: Secrets.openRouterKey2,
+    ),
+    _Provider(
       name: 'Groq (GPT-OSS 120B)',
       url: 'https://api.groq.com/openai/v1/chat/completions',
       model: 'openai/gpt-oss-120b',
       key: Secrets.groqKey,
+    ),
+    _Provider(
+      name: 'Groq #2 (GPT-OSS 120B)',
+      url: 'https://api.groq.com/openai/v1/chat/completions',
+      model: 'openai/gpt-oss-120b',
+      key: Secrets.groqKey2,
     ),
   ];
 

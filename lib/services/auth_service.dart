@@ -52,14 +52,15 @@ class AuthService {
 
     final sent = await _sendEmailCode(email, code, name.trim());
     if (!sent) {
-      // Fallback для отладки без почты: код виден в debug-консоли
-      logDebug('[AuthService] DEMO CODE for $email: $code');
-      return AuthResult(
-        true,
-        'Почта не настроена. Демо-код для проверки: $code',
+      // Письмо не ушло (почта ещё не настроена / нет интернета).
+      return const AuthResult(
+        false,
+        'Не удалось отправить код на почту. Проверь интернет или настрой '
+        'почтовый сервис (EmailJS) в сборке.',
       );
     }
-    return const AuthResult(true, 'Код отправлен на почту');
+    logDebug('[AuthService] CODE for $email: $code');
+    return AuthResult(true, 'Код отправлен на почту ($email)');
   }
 
   /// Повторная отправка кода (не чаще раза в 30 секунд).
@@ -78,9 +79,11 @@ class AuthService {
     await prefs.setInt('pending_ts', DateTime.now().millisecondsSinceEpoch);
     final sent = await _sendEmailCode(
         email, code, prefs.getString('pending_name') ?? 'User');
-    return sent
-        ? const AuthResult(true, 'Код отправлен повторно')
-        : AuthResult(true, 'Демо-код: $code');
+    if (!sent) {
+      return const AuthResult(false,
+          'Не удалось отправить письмо. Проверь интернет.');
+    }
+    return AuthResult(true, 'Код отправлен повторно на $email');
   }
 
   /// Проверяет код из письма и завершает регистрацию.
@@ -161,8 +164,8 @@ class AuthService {
   ///  2. Создай шаблон письма с переменными {{to_email}}, {{user_name}},
   ///     {{code}} (Template ID, например template_code).
   ///  3. Скопию Public Key (Account -> General).
-  ///  4. В GitHub: Settings -> Secrets -> Actions добавь EMAILJS_PUBLIC_KEY,
-  ///     EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID — Actions зашьёт их в APK.
+  ///  4. В GitHub: Settings -> Secrets -> Actions добавь EMAIL_PUBLIC_KEY,
+  ///     EMAIL_SERVICE_ID, EMAIL_TEMPLATE_ID — Actions зашьёт их в APK.
   static Future<bool> _sendEmailCode(String to, String code, String name) async {
     if (!Secrets.emailConfigured) return false;
     try {

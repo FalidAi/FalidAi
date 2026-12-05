@@ -60,7 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
         );
         if (r.ok) {
           setState(() => _mode = _Mode.verify);
-          _snack(r.message.isEmpty ? 'Код отправлен на почту' : r.message);
+          _snack(r.message); // «Код отправлен на почту (...)»
         } else {
           _snack(r.message, error: true);
         }
@@ -243,7 +243,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ] else ...[
                     const Text(
-                      'Мы отправили код подтверждения на твой email.',
+                      'Мы отправили код подтверждения на твою почту. '
+                      'Проверь входящие (и папку «Спам») и введи его.',
                       style: TextStyle(color: AppColors.textSecondary),
                     ),
                     const SizedBox(height: 14),
