@@ -60,7 +60,8 @@ class _LoginScreenState extends State<LoginScreen> {
         );
         if (r.ok) {
           setState(() => _mode = _Mode.verify);
-          _snack(r.message.isEmpty ? 'Код отправлен на почту' : r.message);
+          // Показываем код крупно прямо на экране — настраивать почту не нужно.
+          _showCodeOnScreen(r.message);
         } else {
           _snack(r.message, error: true);
         }
@@ -79,6 +80,23 @@ class _LoginScreenState extends State<LoginScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  void _showCodeOnScreen(String message) {
+    if (!mounted) return;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Код подтверждения'),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Понятно'),
+          ),
+        ],
+      ),
+    );
   }
 
   void _goChats() {
@@ -243,7 +261,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ] else ...[
                     const Text(
-                      'Мы отправили код подтверждения на твой email.',
+                      'Введи код подтверждения. Он показан на этом экране —'
+                      ' почту настраивать не нужно.',
                       style: TextStyle(color: AppColors.textSecondary),
                     ),
                     const SizedBox(height: 14),
