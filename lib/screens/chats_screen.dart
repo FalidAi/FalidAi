@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../services/chat_store.dart';
 import '../theme.dart';
+import '../widgets/gradient_bubbles.dart';
 import 'chat_screen.dart';
 import 'login_screen.dart';
 
@@ -90,13 +91,28 @@ class _ChatsScreenState extends State<ChatsScreen> {
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 gradient: AppColors.gradient,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.accent.withOpacity(0.4),
+                    blurRadius: 12,
+                  ),
+                ],
               ),
               child: const Icon(Icons.smart_toy,
-                  size: 20, color: Colors.black),
+                  size: 20, color: Colors.white),
             ),
             const SizedBox(width: 10),
             const Text('Мои чаты'),
+            const Spacer(),
+            const Text(
+              'FalidAi',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: AppColors.accentPink,
+              ),
+            ),
           ],
         ),
         actions: [
@@ -107,7 +123,10 @@ class _ChatsScreenState extends State<ChatsScreen> {
           ),
         ],
       ),
-      body: Column(
+      body: Stack(
+        children: [
+          const GradientBubbles(),
+          Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
@@ -172,11 +191,24 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                 child: ListTile(
                                   contentPadding: const EdgeInsets.symmetric(
                                       horizontal: 16, vertical: 4),
-                                  leading: CircleAvatar(
-                                    backgroundColor:
-                                        AppColors.accent.withOpacity(0.15),
+                                  leading: Container(
+                                    width: 44,
+                                    height: 44,
+                                    decoration: BoxDecoration(
+                                      gradient: AppColors.gradient,
+                                      borderRadius:
+                                          BorderRadius.circular(14),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: AppColors.accent
+                                              .withOpacity(0.35),
+                                          blurRadius: 10,
+                                          offset: const Offset(0, 3),
+                                        ),
+                                      ],
+                                    ),
                                     child: const Icon(Icons.bolt,
-                                        color: AppColors.accent),
+                                        color: Colors.white, size: 22),
                                   ),
                                   title: Text(
                                     c.title,
@@ -204,10 +236,15 @@ class _ChatsScreenState extends State<ChatsScreen> {
           ),
         ],
       ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _newChat,
         icon: const Icon(Icons.add),
         label: const Text('Новый чат'),
+        backgroundColor: AppColors.accent,
+        foregroundColor: Colors.white,
+        elevation: 6,
       ),
     );
   }

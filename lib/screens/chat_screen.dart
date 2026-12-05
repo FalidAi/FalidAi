@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/ai_service.dart';
 import '../services/chat_store.dart';
 import '../theme.dart';
+import '../widgets/gradient_bubbles.dart';
 
 class ChatScreen extends StatefulWidget {
   final Chat chat;
@@ -94,16 +95,24 @@ class _ChatScreenState extends State<ChatScreen> {
           gradient: isUser ? AppColors.gradient : null,
           color: isUser ? null : AppColors.surface,
           borderRadius: BorderRadius.only(
-            topLeft: const Radius.circular(18),
-            topRight: const Radius.circular(18),
-            bottomLeft: Radius.circular(isUser ? 18 : 6),
-            bottomRight: Radius.circular(isUser ? 6 : 18),
+            topLeft: const Radius.circular(20),
+            topRight: const Radius.circular(20),
+            bottomLeft: Radius.circular(isUser ? 20 : 6),
+            bottomRight: Radius.circular(isUser ? 6 : 20),
           ),
+          boxShadow: [
+            BoxShadow(
+              color: (isUser ? AppColors.accent : Colors.black)
+                  .withOpacity(isUser ? 0.25 : 0.35),
+              blurRadius: 14,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Text(
           m.text,
           style: TextStyle(
-            color: isUser ? Colors.black : AppColors.textPrimary,
+            color: isUser ? Colors.white : AppColors.textPrimary,
             height: 1.35,
           ),
         ),
@@ -115,14 +124,45 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          widget.chat.title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 18),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(5),
+              decoration: const BoxDecoration(
+                gradient: AppColors.gradient,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.auto_awesome,
+                  size: 16, color: Colors.white),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.chat.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 17),
+                  ),
+                  const Text(
+                    'FalidAi · онлайн',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.success,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
-      body: Column(
+      body: Stack(
+        children: [
+          const GradientBubbles(),
+          Column(
         children: [
           Expanded(
             child: _messages.isEmpty
@@ -130,13 +170,35 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.auto_awesome,
-                            size: 56,
-                            color: AppColors.accent.withOpacity(0.6)),
-                        const SizedBox(height: 12),
+                        Container(
+                          padding: const EdgeInsets.all(22),
+                          decoration: BoxDecoration(
+                            gradient: AppColors.gradient,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color:
+                                    AppColors.accent.withOpacity(0.4),
+                                blurRadius: 30,
+                              ),
+                            ],
+                          ),
+                          child: const Icon(Icons.auto_awesome,
+                              size: 44, color: Colors.white),
+                        ),
+                        const SizedBox(height: 18),
                         const Text(
                           'Спроси что угодно у FalidAi 👋',
-                          style: TextStyle(color: AppColors.textSecondary),
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Твой чёрно-фиолетовый ИИ-ассистент',
+                          style:
+                              TextStyle(color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -205,13 +267,15 @@ class _ChatScreenState extends State<ChatScreen> {
                         ],
                       ),
                       child: const Icon(Icons.send_rounded,
-                          size: 22, color: Colors.black),
+                          size: 22, color: Colors.white),
                     ),
                   ),
                 ],
               ),
             ),
           ),
+        ],
+      ),
         ],
       ),
     );
