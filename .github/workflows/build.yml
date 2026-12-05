@@ -41,18 +41,32 @@ jobs:
       # но полностью защитить клиентский ключ можно только прокси-сервером.
       - name: Build release APK with hidden keys
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          EMAIL_PUBLIC_KEY: ${{ secrets.EMAIL_PUBLIC_KEY }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          OPENROUTER_KEY_2: ${{ secrets.OPENROUTER_KEY_2 }}
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          GROQ_KEY_2: ${{ secrets.GROQ_KEY_2 }}
+          DATAEYES_KEY: ${{ secrets.DATAEYES_KEY }}
+          GEMINI_KEY_1: ${{ secrets.GEMINI_KEY_1 }}
+          GEMINI_KEY_2: ${{ secrets.GEMINI_KEY_2 }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           EMAIL_SERVICE_ID: ${{ secrets.EMAIL_SERVICE_ID }}
           EMAIL_TEMPLATE_ID: ${{ secrets.EMAIL_TEMPLATE_ID }}
+          EMAIL_PUBLIC_KEY: ${{ secrets.EMAIL_PUBLIC_KEY }}
         run: |
           flutter build apk --release \
-            --dart-define=OPENROUTER_API_KEY=$OPENROUTER_API_KEY \
-            --dart-define=GROQ_API_KEY=$GROQ_API_KEY \
-            --dart-define=EMAIL_PUBLIC_KEY=$EMAIL_PUBLIC_KEY \
+            --dart-define=OPENROUTER_KEY=$OPENROUTER_KEY \
+            --dart-define=OPENROUTER_KEY_2=$OPENROUTER_KEY_2 \
+            --dart-define=GROQ_KEY=$GROQ_KEY \
+            --dart-define=GROQ_KEY_2=$GROQ_KEY_2 \
+            --dart-define=DATAEYES_KEY=$DATAEYES_KEY \
+            --dart-define=GEMINI_KEY_1=$GEMINI_KEY_1 \
+            --dart-define=GEMINI_KEY_2=$GEMINI_KEY_2 \
+            --dart-define=CF_API_TOKEN=$CF_API_TOKEN \
+            --dart-define=CF_ACCOUNT_ID=$CF_ACCOUNT_ID \
             --dart-define=EMAIL_SERVICE_ID=$EMAIL_SERVICE_ID \
-            --dart-define=EMAIL_TEMPLATE_ID=$EMAIL_TEMPLATE_ID
+            --dart-define=EMAIL_TEMPLATE_ID=$EMAIL_TEMPLATE_ID \
+            --dart-define=EMAIL_PUBLIC_KEY=$EMAIL_PUBLIC_KEY
 
       # Публикация готового APK как Release — постоянная прямая ссылка
       # на скачивание файла (asset URL).
