@@ -1,24 +1,25 @@
-# Flutter/Dart
 .dart_tool/
 .packages
-build/
-.flutter-plugins
-.flutter-plugins-dependencies
 pubspec.lock
-
-# IDE
+build/
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+*.keystore
+!debug.keystore
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Debug.xcconfig
+ios/Flutter/Release.xcconfig
 .idea/
 .vscode/
 *.iml
-
-# Секреты — никогда не коммитить!
-.env
-*.env
-lib/config/*.g.dart
-
-# Android
-android/.gradle/
-android/local.properties
-android/key.properties
-*.jks
-*.keystore
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

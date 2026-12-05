@@ -11,9 +11,8 @@ class AuthResult {
 }
 
 /// Локальная авторизация с регистрацией по email.
-/// Код подтверждения отправляется на почту через SMTP-релей
-/// (Mailgun / SendGrid REST API). SMTP-ключ приходит из Secrets —
-/// в репозитории его нет.
+/// Код подтверждения реально отправляется на почту через EmailJS REST API.
+/// Ключи приходят из Secrets (зашиваются при сборке) — в репозитории их нет.
 class AuthService {
   static final Random _rnd = Random();
 
@@ -50,13 +49,13 @@ class AuthService {
     await prefs.setString('pending_code', code);
     await prefs.setInt('pending_ts', DateTime.now().millisecondsSinceEpoch);
 
-    final sent = await _sendEmailCode(email, code);
+    final sent = await _sendEmailCode(email, code, name.trim());
     if (!sent) {
       // Fallback для отладки без почты: код виден в debug-консоли
       print('[AuthService] DEMO CODE for $email: $code');
       return AuthResult(
         true,
-        'SMTP не настроен. Демо-код для проверки: $code',
+        'Почта не настроена. Демо-код для проверки: $code',
       );
     }
     return const AuthResult(true, 'Код отправлен на почту');
@@ -76,7 +75,8 @@ class AuthService {
       return AuthResult(false, 'Подожди ${(30000 - age) ~/ 1000} сек.');
     }
     await prefs.setInt('pending_ts', DateTime.now().millisecondsSinceEpoch);
-    final sent = await _sendEmailCode(email, code);
+    final sent = await _sendEmailCode(
+        email, code, prefs.getString('pending_name') ?? 'User');
     return sent
         ? const AuthResult(true, 'Код отправлен повторно')
         : AuthResult(true, 'Демо-код: $code');
@@ -149,26 +149,36 @@ class AuthService {
     }
   }
 
-  /// Отправка письма с кодом через Mailgun REST API.
-  /// Ключ берётся из Secrets (зашивается при сборке), в гите его нет.
-  static Future<bool> _sendEmailCode(String to, String code) async {
-    final key = Secrets.smtpPassword; // сюда можно положить Mailgun private key
-    if (key.isEmpty) return false;
+  /// РЕАЛЬНАЯ отправка письма с кодом через EmailJS (emailjs.com).
+  /// Бесплатный тариф: 200 писем/мес, свой сервер не нужен.
+  /// Параметры берутся из Secrets (зашиваются GitHub Actions при сборке),
+  /// в репозитории их нет.
+  ///
+  /// Настройка (один раз, ~5 минут):
+  ///  1. Зарегистрируйся на https://www.emailjs.com и добавь Gmail-аккаунт
+  ///     (Service ID, например service_gmail).
+  ///  2. Создай шаблон письма с переменными {{to_email}}, {{user_name}},
+  ///     {{code}} (Template ID, например template_code).
+  ///  3. Скопию Public Key (Account -> General).
+  ///  4. В GitHub: Settings -> Secrets -> Actions добавь EMAILJS_PUBLIC_KEY,
+  ///     EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID — Actions зашьёт их в APK.
+  static Future<bool> _sendEmailCode(String to, String code, String name) async {
+    if (!Secrets.emailConfigured) return false;
     try {
       final res = await http
           .post(
-            Uri.parse('https://api.mailgun.net/v3/mail.example.com/messages'),
-            headers: {
-              'Authorization':
-                  'Basic ${base64.encode(utf8.encode('api:$key'))}',
-            },
-            body: {
-              'from': 'FalidAi <noreply@mail.example.com>',
-              'to': to,
-              'subject': 'Код подтверждения FalidApp',
-              'text': 'Твой код подтверждения: $code\n'
-                  'Код действителен 15 минут. Никому его не сообщай.',
-            },
+            Uri.parse('https://api.emailjs.com/api/v1.0/email/send'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'service_id': Secrets.emailjsServiceId,
+              'template_id': Secrets.emailjsTemplateId,
+              'user_id': Secrets.emailjsPublicKey,
+              'template_params': {
+                'to_email': to,
+                'user_name': name,
+                'code': code,
+              },
+            }),
           )
           .timeout(const Duration(seconds: 15));
       return res.statusCode == 200;

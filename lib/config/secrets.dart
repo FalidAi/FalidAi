@@ -9,6 +9,17 @@ class Secrets {
 
   static const String groqKey = String.fromEnvironment('GROQ_API_KEY');
 
-  // Почта для отправки кодов подтверждения (Mailgun private key)
-  static const String smtpPassword = String.fromEnvironment('SMTP_PASSWORD');
+  // --- РЕАЛЬНАЯ ОТПРАВКА ПОЧТЫ (EmailJS — бесплатный, без своего сервера) ---
+  // Все три значения зашиваются GitHub Actions из Secrets при сборке релиза.
+  // В репозитории их нет. Для локальной debug-сборки можно подставить
+  // значения через: flutter run --dart-define=EMAILJS_PUBLIC_KEY=... и т.д.
+  static const String emailjsPublicKey = String.fromEnvironment('EMAILJS_PUBLIC_KEY');
+  static const String emailjsServiceId = String.fromEnvironment('EMAILJS_SERVICE_ID');
+  static const String emailjsTemplateId = String.fromEnvironment('EMAILJS_TEMPLATE_ID');
+
+  /// true — если почтовый сервис настроен (в релизном APK).
+  static bool get emailConfigured =>
+      emailjsPublicKey.isNotEmpty &&
+      emailjsServiceId.isNotEmpty &&
+      emailjsTemplateId.isNotEmpty;
 }
