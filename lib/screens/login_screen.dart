@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../theme.dart';
+import '../widgets/gradient_bubbles.dart';
 import 'chats_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -97,33 +98,33 @@ class _LoginScreenState extends State<LoginScreen> {
     return Column(
       children: [
         Container(
-          width: 84,
-          height: 84,
+          width: 92,
+          height: 92,
           decoration: BoxDecoration(
             gradient: AppColors.gradient,
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: BorderRadius.circular(28),
             boxShadow: [
               BoxShadow(
-                color: AppColors.accent.withOpacity(0.35),
-                blurRadius: 30,
-                offset: const Offset(0, 10),
+                color: AppColors.accent.withOpacity(0.45),
+                blurRadius: 36,
+                offset: const Offset(0, 12),
               ),
             ],
           ),
-          child: const Icon(Icons.smart_toy, size: 46, color: Colors.black),
+          child: const Icon(Icons.smart_toy, size: 50, color: Colors.white),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 20),
         ShaderMask(
           shaderCallback: (b) =>
               AppColors.gradient.createShader(b),
           child: const Text(
-            'FalidApp',
-            style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800),
+            'FalidAi',
+            style: TextStyle(fontSize: 36, fontWeight: FontWeight.w800),
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 4),
         const Text(
-          'Твой личный ИИ-ассистент',
+          'by MrFalid · Твой личный ИИ-ассистент',
           style: TextStyle(color: AppColors.textSecondary),
         ),
       ],
@@ -143,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.transparent,
             shadowColor: Colors.transparent,
-            foregroundColor: Colors.black,
+            foregroundColor: Colors.white,
             textStyle:
                 const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
           ),
@@ -153,7 +154,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   width: 24,
                   height: 24,
                   child: CircularProgressIndicator(
-                      strokeWidth: 2.5, color: Colors.black),
+                      strokeWidth: 2.5, color: Colors.white),
                 )
               : Text(text),
         ),
@@ -181,7 +182,10 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+      body: Stack(
+        children: [
+          const GradientBubbles(),
+          SafeArea(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -285,10 +289,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   if (_mode != _Mode.verify) _switchRow(),
                 ],
+                ],
               ),
             ),
           ),
         ),
+        ],
       ),
     );
   }
