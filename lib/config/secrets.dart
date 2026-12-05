@@ -10,19 +10,18 @@ class Secrets {
   static const String groqKey = String.fromEnvironment('GROQ_API_KEY');
 
   // --- ОТПРАВКА ПОЧТЫ (EmailJS — бесплатный, без своего сервера) ---
-  // Значения по умолчанию уже вшиты сюда: НИЧЕГО настраивать не нужно,
-  // код приходит на почту сразу после сборки.
-  // При желании можно переопределить через --dart-define=EMAILJS_PUBLIC_KEY=...
+  // GitHub Actions зашивает значения из Secrets при сборке APK.
+  // Имена секретов в GitHub: EMAIL_PUBLIC_KEY, EMAIL_SERVICE_ID, EMAIL_TEMPLATE_ID
   static const String emailjsPublicKey = String.fromEnvironment(
-    'EMAILJS_PUBLIC_KEY',
+    'EMAIL_PUBLIC_KEY',
     defaultValue: 'uJ1F8x9-9mHcSqLoz',
   );
   static const String emailjsServiceId = String.fromEnvironment(
-    'EMAILJS_SERVICE_ID',
+    'EMAIL_SERVICE_ID',
     defaultValue: 'service_falid',
   );
   static const String emailjsTemplateId = String.fromEnvironment(
-    'EMAILJS_TEMPLATE_ID',
+    'EMAIL_TEMPLATE_ID',
     defaultValue: 'template_falid_code',
   );
 

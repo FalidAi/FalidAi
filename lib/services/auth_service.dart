@@ -164,8 +164,8 @@ class AuthService {
   ///  2. Создай шаблон письма с переменными {{to_email}}, {{user_name}},
   ///     {{code}} (Template ID, например template_code).
   ///  3. Скопию Public Key (Account -> General).
-  ///  4. В GitHub: Settings -> Secrets -> Actions добавь EMAILJS_PUBLIC_KEY,
-  ///     EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID — Actions зашьёт их в APK.
+  ///  4. В GitHub: Settings -> Secrets -> Actions добавь EMAIL_PUBLIC_KEY,
+  ///     EMAIL_SERVICE_ID, EMAIL_TEMPLATE_ID — Actions зашьёт их в APK.
   static Future<bool> _sendEmailCode(String to, String code, String name) async {
     if (!Secrets.emailConfigured) return false;
     try {

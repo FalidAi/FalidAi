@@ -43,16 +43,16 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          EMAILJS_PUBLIC_KEY: ${{ secrets.EMAILJS_PUBLIC_KEY }}
-          EMAILJS_SERVICE_ID: ${{ secrets.EMAILJS_SERVICE_ID }}
-          EMAILJS_TEMPLATE_ID: ${{ secrets.EMAILJS_TEMPLATE_ID }}
+          EMAIL_PUBLIC_KEY: ${{ secrets.EMAIL_PUBLIC_KEY }}
+          EMAIL_SERVICE_ID: ${{ secrets.EMAIL_SERVICE_ID }}
+          EMAIL_TEMPLATE_ID: ${{ secrets.EMAIL_TEMPLATE_ID }}
         run: |
           flutter build apk --release \
             --dart-define=OPENROUTER_API_KEY=$OPENROUTER_API_KEY \
             --dart-define=GROQ_API_KEY=$GROQ_API_KEY \
-            --dart-define=EMAILJS_PUBLIC_KEY=$EMAILJS_PUBLIC_KEY \
-            --dart-define=EMAILJS_SERVICE_ID=$EMAILJS_SERVICE_ID \
-            --dart-define=EMAILJS_TEMPLATE_ID=$EMAILJS_TEMPLATE_ID
+            --dart-define=EMAIL_PUBLIC_KEY=$EMAIL_PUBLIC_KEY \
+            --dart-define=EMAIL_SERVICE_ID=$EMAIL_SERVICE_ID \
+            --dart-define=EMAIL_TEMPLATE_ID=$EMAIL_TEMPLATE_ID
 
       # Публикация готового APK как Release — постоянная прямая ссылка
       # на скачивание файла (asset URL).
