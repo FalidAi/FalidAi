@@ -117,7 +117,7 @@ class _LoginScreenState extends State<LoginScreen> {
           shaderCallback: (b) =>
               AppColors.gradient.createShader(b),
           child: const Text(
-            'FalidApp',
+            'FalidAi',
             style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800),
           ),
         ),

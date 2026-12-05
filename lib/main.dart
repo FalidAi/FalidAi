@@ -28,7 +28,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'FalidApp',
+      title: 'FalidAi',
       debugShowCheckedModeBanner: false,
       theme: appTheme,
       home: FutureBuilder<bool>(
