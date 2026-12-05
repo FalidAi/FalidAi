@@ -30,6 +30,25 @@ jobs:
             flutter create . --platforms=android --project-name falidapp
           fi
 
+      # Maven Central иногда отвечает 429 Too Many Requests на IP-диапазоны
+      # GitHub Actions. Лечится зеркалом Central от Google (GCS) + кэшем Gradle,
+      # чтобы зависимости не качались заново на каждом запуске.
+      - name: Configure Gradle mirrors & cache
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp gradle/init.d/mirror.gradle ~/.gradle/init.d/
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.pub-cache/hosted
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
       - run: flutter pub get
       # Сборка падает только при РЕАЛЬНЫХ ошибках анализа;
       # info/warning не блокируют сборку APK.

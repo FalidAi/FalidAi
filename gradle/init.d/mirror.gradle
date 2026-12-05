@@ -1,0 +1,35 @@
+def mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2/"
+
+// Maven Central иногда отдаёт HTTP 429 Too Many Requests на общие IP GitHub Actions.
+// Подменяем URL репозиториев Central (repo.maven.apache.org / repo1.maven.org)
+// на официальное зеркало Central от Google (GCS-бакет). google() и прочие
+// репозитории не трогаем: mavenCentral() остаётся в списке, просто ходит на зеркало.
+def isCentral = { repo ->
+    try {
+        def h = repo.url.toURI().host
+        return h == "repo.maven.apache.org" || h == "repo1.maven.org" || h == "central.maven.org"
+    } catch (Throwable ignored) {
+        return false
+    }
+}
+
+def applyMirror = { handler ->
+    // whenObjectAdded ловит и уже добавленные, и будущие mavenCentral(),
+    // включая included build flutter_tools. Перебирать контейнер напрямую
+    // в beforeSettings нельзя: Groovy перехватывает closure.call(URI).
+    handler.whenObjectAdded { repo ->
+        if (repo instanceof MavenArtifactRepository && isCentral(repo)) {
+            repo.url = mirrorUrl
+        }
+    }
+}
+
+beforeSettings { settings ->
+    applyMirror(settings.pluginManagement.repositories)
+    applyMirror(settings.dependencyResolutionManagement.repositories)
+}
+
+allprojects { p ->
+    applyMirror(p.buildscript.repositories)
+    applyMirror(p.repositories)
+}
