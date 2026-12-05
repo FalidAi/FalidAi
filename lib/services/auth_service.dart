@@ -52,12 +52,15 @@ class AuthService {
 
     final sent = await _sendEmailCode(email, code, name.trim());
     if (!sent) {
-      // Почта не настроена — показываем код прямо на экране,
-      // ничего настраивать не нужно.
-      logDebug('[AuthService] CODE for $email: $code');
-      return AuthResult(true, 'Твой код: $code');
+      // Письмо не ушло (почта ещё не настроена / нет интернета).
+      return const AuthResult(
+        false,
+        'Не удалось отправить код на почту. Проверь интернет или настрой '
+        'почтовый сервис (EmailJS) в сборке.',
+      );
     }
-    return AuthResult(true, 'Код отправлен на почту ($email). Твой код: $code');
+    logDebug('[AuthService] CODE for $email: $code');
+    return AuthResult(true, 'Код отправлен на почту ($email)');
   }
 
   /// Повторная отправка кода (не чаще раза в 30 секунд).
@@ -76,9 +79,11 @@ class AuthService {
     await prefs.setInt('pending_ts', DateTime.now().millisecondsSinceEpoch);
     final sent = await _sendEmailCode(
         email, code, prefs.getString('pending_name') ?? 'User');
-    return AuthResult(true, sent
-        ? 'Код отправлен повторно. Твой код: $code'
-        : 'Новый код: $code');
+    if (!sent) {
+      return const AuthResult(false,
+          'Не удалось отправить письмо. Проверь интернет.');
+    }
+    return AuthResult(true, 'Код отправлен повторно на $email');
   }
 
   /// Проверяет код из письма и завершает регистрацию.
