@@ -14,10 +14,14 @@ jobs:
       - uses: actions/checkout@v5
 
       # setup-java@v4 устарел и больше не получает обновлений — мигрируем на v5
+      # architecture: x64 — гарантируем 64-битный JDK.
+      # 32-битная Java имеет жёсткие ограничения по памяти и может вызывать
+      # OutOfMemoryError (в т.ч. Metaspace) даже при правильных jvmargs.
       - uses: actions/setup-java@v5
         with:
           distribution: 'zulu'
           java-version: '17'
+          architecture: x64
 
       - uses: subosito/flutter-action@v2
         with:
