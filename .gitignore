@@ -1,10 +1,12 @@
 .dart_tool/
 .flutter-plugins-dependencies
-build/
-ios/Pods/
-macos/Pods/
-linux/flutter/ephemeral/
-windows/flutter/ephemeral/
+*.apk
+*.aab
+*.dex
+*.class
+*.log
+*.pyc
+__pycache__/
 .idea/
 .vscode/
 *.iml
@@ -14,4 +16,3 @@ windows/flutter/ephemeral/
 Thumbs.db
 .env
 .env.local
-.env.*.local
