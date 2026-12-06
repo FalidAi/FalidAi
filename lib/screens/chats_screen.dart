@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../services/chat_store.dart';
+import '../services/update_service.dart';
 import '../theme.dart';
 import 'chat_screen.dart';
 import 'login_screen.dart';
@@ -21,6 +22,41 @@ class _ChatsScreenState extends State<ChatsScreen> {
   void initState() {
     super.initState();
     _refresh();
+    // Самообновление: при каждом запуске тихо проверяем новый APK на GitHub.
+    _checkUpdate();
+  }
+
+  Future<void> _checkUpdate() async {
+    final info = await UpdateService.checkForUpdate();
+    if (info == null || !mounted) return;
+    _showUpdateDialog(info);
+  }
+
+  void _showUpdateDialog(UpdateInfo info) {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Доступно обновление 🚀'),
+        content: Text(
+          'Вышла новая версия FalidApp ${info.version}.\n'
+          'Скачать и установить обновление сейчас?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Позже'),
+          ),
+          FilledButton(
+            onPressed: () async {
+              Navigator.pop(ctx);
+              await UpdateService.downloadAndInstall(info);
+            },
+            child: const Text('Обновить'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _refresh() async {
